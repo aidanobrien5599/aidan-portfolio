@@ -13,7 +13,6 @@ export function Section({ title, children }: { title: string; children: ReactNod
           marginBottom: 14,
         }}
       >
-        <span style={{ color: "var(--color-muted)", fontWeight: 400 }}>$ </span>
         {title}
       </h2>
       {children}

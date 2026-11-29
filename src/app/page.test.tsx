@@ -99,11 +99,11 @@ describe("Rendering basics", () => {
 // ─── Section component ──────────────────────────────────────────────
 
 describe("Section component", () => {
-  it("renders section titles with $ prefix", () => {
+  it("renders section titles without a $ prefix", () => {
     renderAndMount();
     const projectsHeading = screen.getByRole("heading", { name: /Projects/ });
     expect(projectsHeading).toBeInTheDocument();
-    expect(projectsHeading.textContent).toContain("$");
+    expect(projectsHeading.textContent).not.toContain("$");
 
     const writingHeading = screen.getByRole("heading", { name: /Writing/ });
     expect(writingHeading).toBeInTheDocument();
@@ -122,7 +122,7 @@ describe("Section component", () => {
     const headings = screen.getAllByRole("heading");
     const headingTexts = headings.map((h) => h.textContent?.trim());
     expect(headingTexts).toEqual(
-      expect.arrayContaining(["$ Projects", "$ Writing", "$ Contact"])
+      expect.arrayContaining(["Projects", "Writing", "Contact"])
     );
   });
 });
