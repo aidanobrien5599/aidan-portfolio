@@ -16,7 +16,7 @@ interface TerminalWindowProps {
 }
 
 export function TerminalWindow({ wm, isMobile, onFocus, onBounce, activeZIndex, onOpenArticle }: TerminalWindowProps) {
-  // Maximized desktop: content sits in a centered ~880px reading column; the headshot floats right of the bio as in the normal window.
+  // Maximized desktop: no headshot, and the bio runs the full width of the window.
   const isMaximized = wm.state === "maximized" && !isMobile;
   const handleMinimize = () => {
     wm.minimize();
@@ -60,11 +60,7 @@ export function TerminalWindow({ wm, isMobile, onFocus, onBounce, activeZIndex, 
           flex: 1,
           overflowY: "auto",
           background: "var(--color-bg)",
-          padding: isMobile
-            ? "24px 20px"
-            : isMaximized
-              ? "48px max(36px, calc((100% - 880px) / 2))"
-              : "32px 36px",
+          padding: isMobile ? "24px 20px" : "32px 36px",
           fontSize: 14,
           lineHeight: 1.7,
           color: "var(--color-body)",
@@ -94,19 +90,21 @@ export function TerminalWindow({ wm, isMobile, onFocus, onBounce, activeZIndex, 
               maxWidth: isMaximized ? "none" : 760,
             }}
           >
-            <img
-              src="/images/headshot.jpeg"
-              alt="Aidan O'Brien"
-              style={{
-                width: isMobile ? 140 : 160,
-                height: isMobile ? 140 : 160,
-                borderRadius: "50%",
-                objectFit: "cover",
-                float: isMobile ? "none" : "right",
-                margin: isMobile ? "0 auto 16px" : "0 0 8px 20px",
-                display: isMobile ? "block" : "inline",
-              }}
-            />
+            {!isMaximized && (
+              <img
+                src="/images/headshot.jpeg"
+                alt="Aidan O'Brien"
+                style={{
+                  width: isMobile ? 140 : 160,
+                  height: isMobile ? 140 : 160,
+                  borderRadius: "50%",
+                  objectFit: "cover",
+                  float: isMobile ? "none" : "right",
+                  margin: isMobile ? "0 auto 16px" : "0 0 8px 20px",
+                  display: isMobile ? "block" : "inline",
+                }}
+              />
+            )}
             <p>
               Hi there! My name is Aidan, and I&apos;m a senior CS student at UW-Madison.
               Previously, I&apos;ve interned at{" "}
