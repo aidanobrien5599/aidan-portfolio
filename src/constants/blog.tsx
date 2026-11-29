@@ -3,10 +3,185 @@ export type BlogPost = {
   title: string;
   date: string;
   description: string;
+  /** Drafts show up in `npm run dev` but are hidden from the production build. */
+  draft?: boolean;
   content: React.ReactNode;
 };
 
-export const posts: BlogPost[] = [
+const allPosts: BlogPost[] = [
+  {
+    slug: "learning-rust-in-3-weeks",
+    title: "How I Learned Rust in 3 Weeks",
+    date: "2026-11-29",
+    description: "Learning a famously hard language by writing every line myself, with AI as a tutor instead of a typist.",
+    content: (
+      <>
+        <p>
+          Three weeks ago I had never written a line of Rust. Most of my experience is full-stack
+          and web: TypeScript, Python, and whatever framework the job needed. But lately I&apos;ve
+          been getting into ML inference and high-performance engineering, and in that world Rust
+          keeps showing up. So I decided to stop reading about it and actually learn it.
+        </p>
+        <p>
+          This is how I did it, and what I&apos;d tell anyone else starting out.
+        </p>
+
+        <figure style={{ margin: "24px 0", textAlign: "center" }}>
+          <img
+            src="/images/blog/rust/ferris.png"
+            alt="Ferris the crab, the unofficial Rust mascot"
+            style={{ display: "block", margin: "0 auto", maxWidth: "280px", width: "100%", height: "auto", borderRadius: 8 }}
+          />
+          <figcaption style={{ fontSize: 12, color: "var(--color-muted)", marginTop: 8 }}>
+            Ferris, the unofficial mascot of Rust.
+          </figcaption>
+        </figure>
+
+        <h2>Step 1: Rust by Example</h2>
+        <p>
+          I started with{" "}
+          <a href="https://doc.rust-lang.org/rust-by-example/" target="_blank" rel="noopener noreferrer">Rust by Example</a>.
+          It&apos;s short, runnable snippets for every part of the language, with just enough
+          explanation to get the point across. It got me reading Rust and writing small programs
+          quickly without having to sit through a full textbook first.
+        </p>
+
+        <h2>Step 2: Translate my daily LeetCode into Rust</h2>
+        <p>
+          I already do a LeetCode problem every day. So after solving each one in a language I
+          know, I took some extra time to translate my solution into Rust and struggle with it.
+          Since I already knew the algorithm, all of my attention went to the language itself:
+          ownership, borrowing, iterators, <code>Option</code>, and fighting the compiler until it
+          finally agreed with me.
+        </p>
+        <p>
+          This was the most underrated step. It turned &ldquo;I&apos;ve read about Rust&rdquo; into
+          &ldquo;I&apos;ve written a lot of small Rust programs&rdquo; with almost no extra
+          planning, and the struggle is exactly where the learning happens.
+        </p>
+
+        <figure style={{ margin: "24px 0", textAlign: "center" }}>
+          <img
+            src="/images/blog/rust/leetcode-longest-palindrome.png"
+            alt="A LeetCode solution for Longest Palindromic Substring, partly translated into Rust"
+            style={{ display: "block", margin: "0 auto", maxWidth: "720px", width: "100%", height: "auto", borderRadius: 8 }}
+          />
+          <figcaption style={{ fontSize: 12, color: "var(--color-muted)", marginTop: 8 }}>
+            A translation in progress: Longest Palindromic Substring, mid-struggle.
+          </figcaption>
+        </figure>
+
+        <h2>Step 3: Use AI as a tutor, not a typist</h2>
+        <p>
+          It is 2026, and an AI agent could write a Rust project for me in an afternoon. That is
+          exactly why I didn&apos;t let it. If the agent writes the code, the agent learns Rust and
+          I don&apos;t. So I set some ground rules for working with Claude:
+        </p>
+        <ul>
+          <li>
+            <strong>When I&apos;m stuck:</strong> ask for a hint first, then an explanation of the
+            concept, and only as a last resort a small snippet.
+          </li>
+          <li>
+            <strong>When the compiler yells at me:</strong> paste the full error and ask{" "}
+            <em>why</em> the borrow checker rejected it, not just how to make it go away.
+          </li>
+          <li>
+            <strong>When I finish a chunk:</strong> run <code>cargo clippy</code>, then ask for a
+            review: what&apos;s not idiomatic, and what would someone who actually knows Rust write
+            instead?
+          </li>
+        </ul>
+        <p>
+          This turned the AI from a typist into a tutor who is always available and never gets
+          tired of explaining lifetimes. I think it&apos;s the single biggest reason this went
+          faster than I expected.
+        </p>
+
+        <h2>Step 4: Learn it on two real projects at once</h2>
+        <p>
+          Rust by Example and LeetCode got me comfortable with the syntax, but nothing really
+          sticks until you have to build something you care about. So I picked two projects.
+        </p>
+        <p>
+          <strong>A security class project.</strong> For my computer security class, we had to
+          break classical ciphers using only the standard library, under a time limit. We could
+          pick C, Python, Java, or Rust. Picking Rust meant a real deadline and a grader that
+          doesn&apos;t care how I feel about the borrow checker. It was a great forcing function:
+          lots of string processing, lots of <code>HashMap</code>s, and lots of chances to get
+          ownership wrong.
+        </p>
+        <p>
+          <strong>A chess analyzer.</strong> My own project: a CLI that pulls my games from the
+          Chess.com API, runs Stockfish over every move, flags blunders, opening mistakes and time
+          trouble, and writes an analyzed game page into my notes. I broke it into milestones where
+          each one teaches one new piece of Rust: talking to Stockfish over a child
+          process&apos;s stdin and stdout, test-first math, async HTTP with <code>tokio</code> and{" "}
+          <code>reqwest</code>, parsing PGN, and finally a real CLI with <code>clap</code>. The
+          tool is the excuse. Learning Rust is the actual goal.
+        </p>
+
+        <h2>The mental shift</h2>
+        <p>
+          The first week, the borrow checker felt like an opponent. By the third week it felt more
+          like a very strict code reviewer who is right a frustrating amount of the time. The
+          change was learning to ask &ldquo;who owns this?&rdquo; before writing a line, instead
+          of after the compiler complained. Once that question becomes a habit, most of the fight
+          goes away, and you&apos;re left with a language where code that compiles usually just
+          works.
+        </p>
+
+        <figure style={{ margin: "24px 0", textAlign: "center" }}>
+          <img
+            src="/images/blog/rust/borrow-of-moved-value.png"
+            alt="rustc error E0382: borrow of moved value after calling into_iter on a HashMap"
+            style={{ display: "block", margin: "0 auto", maxWidth: "960px", width: "100%", height: "auto", borderRadius: 8 }}
+          />
+          <figcaption style={{ fontSize: 12, color: "var(--color-muted)", marginTop: 8 }}>
+            A minimal reproduction of an error I hit: <code>into_iter()</code> takes ownership of the map, so it can&apos;t be used again afterward.
+          </figcaption>
+        </figure>
+
+        <h2>Resources that actually helped</h2>
+        <ul>
+          <li>
+            <a href="https://doc.rust-lang.org/rust-by-example/" target="_blank" rel="noopener noreferrer">Rust by Example</a>:
+            where I started, and still where I look first.
+          </li>
+          <li>
+            The <a href="https://doc.rust-lang.org/std/" target="_blank" rel="noopener noreferrer">standard library docs</a>:
+            get comfortable reading them early. Half my questions were answered by the{" "}
+            <code>HashMap</code> page.
+          </li>
+          <li>
+            Jon Gjengset&apos;s <em>Crust of Rust</em> on YouTube, once the basics click. His
+            lifetimes episode is the best explanation I&apos;ve found.
+          </li>
+        </ul>
+
+        <h2>What&apos;s next</h2>
+        <p>
+          Three weeks gets you comfortable, not fluent. Next up is finishing the chess analyzer,
+          especially the async and parsing milestones where lifetimes start to really matter. After
+          that, the plan is to swap Stockfish out for a chess engine of my own, and eventually
+          build a tiny LLM inference engine, which is where all of this was heading in the first
+          place.
+        </p>
+      </>
+    ),
+  },
+  {
+    slug: "netflix-learnings",
+    title: "My Biggest Learnings from Netflix",
+    date: "2026-11-29",
+    description: "Coming soon.",
+    draft: true,
+    content: (
+      <>
+        <p>Coming soon.</p>
+      </>
+    ),
+  },
   {
     slug: "self-hosted-email",
     title: "Fun stuff with self-hosted email servers",
@@ -252,3 +427,12 @@ export const posts: BlogPost[] = [
     ),
   },
 ];
+
+export function hideDraftsInProduction(
+  list: BlogPost[],
+  nodeEnv: string | undefined = process.env.NODE_ENV,
+): BlogPost[] {
+  return list.filter((post) => !post.draft || nodeEnv !== "production");
+}
+
+export const posts: BlogPost[] = hideDraftsInProduction(allPosts);

@@ -11,10 +11,12 @@ interface BlogFolderWindowProps {
   onClose: () => void;
   onBounce: (id: string) => void;
   activeZIndex: number;
+  /** Only the focused window may take the full-screen layer, so a maximized window never hides a window opened on top of it. */
+  isActive?: boolean;
   onOpenArticle: (slug: string) => void;
 }
 
-export function BlogFolderWindow({ wm, onFocus, onClose, onBounce, activeZIndex, onOpenArticle }: BlogFolderWindowProps) {
+export function BlogFolderWindow({ wm, onFocus, onClose, onBounce, activeZIndex, isActive = true, onOpenArticle }: BlogFolderWindowProps) {
   const handleMinimize = () => {
     wm.minimize();
     onBounce("blog");
@@ -31,7 +33,7 @@ export function BlogFolderWindow({ wm, onFocus, onClose, onBounce, activeZIndex,
         borderRadius: wm.state === "maximized" ? 0 : 10,
         boxShadow: wm.state === "maximized" ? "none" : "var(--window-shadow)",
         overflow: "hidden",
-        zIndex: wm.state === "maximized" ? 200 : activeZIndex,
+        zIndex: wm.state === "maximized" && isActive ? 200 : activeZIndex,
       }}
     >
       <WindowChrome

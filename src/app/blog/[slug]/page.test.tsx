@@ -1,6 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { describe, it, expect, vi } from "vitest";
 import ArticlePage, { generateStaticParams, generateMetadata } from "./page";
+import { posts } from "@/constants/blog";
 
 // ArticlePage renders ArticleWindow standalone, which calls useRouter() from
 // next/navigation — mocked for the same reason as in ArticleWindow.test.tsx.
@@ -11,7 +12,8 @@ vi.mock("next/navigation", () => ({
 
 describe("generateStaticParams", () => {
   it("returns one entry per post slug", () => {
-    expect(generateStaticParams()).toEqual([{ slug: "self-hosted-email" }]);
+    expect(generateStaticParams()).toEqual(posts.map((p) => ({ slug: p.slug })));
+    expect(generateStaticParams()).toContainEqual({ slug: "learning-rust-in-3-weeks" });
   });
 });
 

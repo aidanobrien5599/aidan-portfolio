@@ -41,14 +41,15 @@ describe("Rendering basics", () => {
     expect(names.length).toBeGreaterThan(0);
   });
 
-  it("shows the tagline", () => {
+  it("does not show the old tagline", () => {
     renderAndMount();
-    expect(screen.getByText(/Software engineer\. CS @ UW-Madison\./)).toBeInTheDocument();
+    expect(screen.queryByText(/Software engineer\. CS @ UW-Madison\./)).not.toBeInTheDocument();
   });
 
   it("shows projects", () => {
     renderAndMount();
-    expect(screen.getByText("BadgerBase")).toBeInTheDocument();
+    // BadgerBase appears in both the bio and the Projects list.
+    expect(screen.getAllByText("BadgerBase").length).toBeGreaterThanOrEqual(2);
     expect(screen.getByText("March Madness Predictor")).toBeInTheDocument();
   });
 
@@ -60,7 +61,7 @@ describe("Rendering basics", () => {
 
   it("shows contact email", () => {
     renderAndMount();
-    expect(screen.getByText("aob55992@gmail.com")).toBeInTheDocument();
+    expect(screen.getByText("aidan.obrienn67@gmail.com")).toBeInTheDocument();
   });
 
   it("shows contact links", () => {
@@ -81,7 +82,7 @@ describe("Rendering basics", () => {
 
   it("shows the bio text", () => {
     renderAndMount();
-    expect(screen.getByText(/incoming software engineer intern/)).toBeInTheDocument();
+    expect(screen.getByText(/senior CS student at UW-Madison/)).toBeInTheDocument();
     expect(screen.getByText(/BJJ/)).toBeInTheDocument();
   });
 
@@ -99,11 +100,11 @@ describe("Rendering basics", () => {
 // ─── Section component ──────────────────────────────────────────────
 
 describe("Section component", () => {
-  it("renders section titles with $ prefix", () => {
+  it("renders section titles without a $ prefix", () => {
     renderAndMount();
     const projectsHeading = screen.getByRole("heading", { name: /Projects/ });
     expect(projectsHeading).toBeInTheDocument();
-    expect(projectsHeading.textContent).toContain("$");
+    expect(projectsHeading.textContent).not.toContain("$");
 
     const writingHeading = screen.getByRole("heading", { name: /Writing/ });
     expect(writingHeading).toBeInTheDocument();
@@ -122,7 +123,7 @@ describe("Section component", () => {
     const headings = screen.getAllByRole("heading");
     const headingTexts = headings.map((h) => h.textContent?.trim());
     expect(headingTexts).toEqual(
-      expect.arrayContaining(["$ Projects", "$ Writing", "$ Contact"])
+      expect.arrayContaining(["Projects", "Writing", "Contact"])
     );
   });
 });
@@ -374,7 +375,7 @@ describe("Menu bar", () => {
     fireEvent.click(screen.getByRole("button", { name: "Help" }));
     expect(screen.getByRole("link", { name: "Email Aidan" })).toHaveAttribute(
       "href",
-      "mailto:aob55992@gmail.com"
+      "mailto:aidan.obrienn67@gmail.com"
     );
   });
 });
@@ -571,14 +572,14 @@ describe("DOOM window", () => {
 // ─── Minimized hint ─────────────────────────────────────────────────
 
 describe("Minimized hint", () => {
-  it("shows blinking cursor hint when terminal is minimized and browser closed", () => {
+  it("does not show the dock hint when the terminal is minimized", () => {
     renderAndMount();
     const titlebar = screen.getByText(/aidan-obrien/).closest("div")!;
     const yellow = Array.from(titlebar.querySelectorAll("span")).find(
       (s) => s.style.background === "var(--color-dot-y)"
     )!;
     fireEvent.click(yellow);
-    expect(screen.getByText(/click the terminal in the dock/)).toBeInTheDocument();
+    expect(screen.queryByText(/click the terminal in the dock/)).not.toBeInTheDocument();
   });
 
   it("does not show hint when terminal is open", () => {
@@ -598,6 +599,24 @@ describe("Hydration safety", () => {
 });
 
 describe("Blog multi-window", () => {
+  it("an article opened from a maximized terminal stacks above the terminal", () => {
+    renderAndMount();
+    const titlebar = screen.getByText(/aidan-obrien/).closest("div")!;
+    const green = Array.from(titlebar.querySelectorAll("span")).find(
+      (s) => s.style.background === "var(--color-dot-g)"
+    )!;
+    fireEvent.click(green);
+    const terminal = titlebar.parentElement!;
+    expect(terminal.style.position).toBe("fixed");
+
+    fireEvent.click(screen.getByText(/SaaS is Dead to Me/));
+    const heading = screen.getByRole("heading", { level: 1, name: /SaaS is Dead to Me/ });
+    let article: HTMLElement | null = heading;
+    while (article && !article.style.zIndex) article = article.parentElement;
+
+    expect(Number(article!.style.zIndex)).toBeGreaterThan(Number(terminal.style.zIndex));
+  });
+
   it("clicking a post title in the Terminal's Writing section opens that article directly, not the folder", () => {
     renderAndMount();
     // Before the folder is ever opened, the Terminal's Writing section link is

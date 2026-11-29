@@ -12,10 +12,14 @@ interface TerminalWindowProps {
   onFocus: () => void;
   onBounce: (id: string) => void;
   activeZIndex: number;
+  /** Only the focused window may take the full-screen layer, so a maximized window never hides a window opened on top of it. */
+  isActive?: boolean;
   onOpenArticle?: (slug: string) => void;
 }
 
-export function TerminalWindow({ wm, isMobile, onFocus, onBounce, activeZIndex, onOpenArticle }: TerminalWindowProps) {
+export function TerminalWindow({ wm, isMobile, onFocus, onBounce, activeZIndex, isActive = true, onOpenArticle }: TerminalWindowProps) {
+  // Maximized desktop: no headshot, and the bio runs the full width of the window.
+  const isMaximized = wm.state === "maximized" && !isMobile;
   const handleMinimize = () => {
     wm.minimize();
     onBounce("terminal");
@@ -32,7 +36,7 @@ export function TerminalWindow({ wm, isMobile, onFocus, onBounce, activeZIndex, 
         borderRadius: wm.state === "maximized" || isMobile ? 0 : 10,
         boxShadow: wm.state === "maximized" || isMobile ? "none" : "var(--window-shadow)",
         overflow: "hidden",
-        zIndex: wm.state === "maximized" ? 200 : activeZIndex,
+        zIndex: wm.state === "maximized" && isActive ? 200 : activeZIndex,
       }}
     >
       <WindowChrome
@@ -78,44 +82,47 @@ export function TerminalWindow({ wm, isMobile, onFocus, onBounce, activeZIndex, 
             Aidan O&apos;Brien{" "}
             <span style={{ color: "var(--color-accent)", fontSize: 20 }}>☘</span>
           </h1>
-          <p style={{ color: "var(--color-muted)", fontSize: 13 }}>
-            <span style={{ color: "var(--color-accent)", opacity: 0.5 }}>~ $ </span>
-            Software engineer. CS @ UW-Madison.
-          </p>
         </header>
 
         <section style={{ marginBottom: 28 }}>
-          <div style={{ fontSize: 14, lineHeight: 1.8 }}>
-            <img
-              src="/images/headshot.jpeg"
-              alt="Aidan O'Brien"
-              style={{
-                width: isMobile ? 140 : 160,
-                height: isMobile ? 140 : 160,
-                borderRadius: "50%",
-                objectFit: "cover",
-                float: isMobile ? "none" : "right",
-                margin: isMobile ? "0 auto 16px" : "0 0 8px 20px",
-                display: isMobile ? "block" : "inline",
-              }}
-            />
+          <div
+            style={{
+              fontSize: 14,
+              lineHeight: 1.8,
+              maxWidth: isMaximized ? "none" : 760,
+            }}
+          >
+            {!isMaximized && (
+              <img
+                src="/images/headshot.jpeg"
+                alt="Aidan O'Brien"
+                style={{
+                  width: isMobile ? 140 : 160,
+                  height: isMobile ? 140 : 160,
+                  borderRadius: "50%",
+                  objectFit: "cover",
+                  float: isMobile ? "none" : "right",
+                  margin: isMobile ? "0 auto 16px" : "0 0 8px 20px",
+                  display: isMobile ? "block" : "inline",
+                }}
+              />
+            )}
             <p>
-              I was a software engineer intern at{" "}
-              <span style={{ color: "var(--color-heading)", fontWeight: 700 }}>Netflix</span>{" "}
-              on the Retention team this summer. Before that I was a founding
-              engineer at{" "}
-              <span style={{ color: "var(--color-heading)", fontWeight: 700 }}>Intelligible</span>,
-              building data connectors for an early-stage AI company.
+              Hi there! My name is Aidan, and I&apos;m a senior CS student at UW-Madison.
+              Previously, I&apos;ve interned at{" "}
+              <span style={{ color: "var(--color-heading)", fontWeight: 700 }}>Netflix</span> working on the
+              Retention team, and before that, a string of startups. I am also the creator of{" "}
+              <span style={{ color: "var(--color-heading)", fontWeight: 700 }}>BadgerBase</span>, which is an
+              aggregated course search platform with 2,000+ active student users.
             </p>
             <p style={{ marginTop: 10 }}>
-              I&apos;ve also interned at{" "}
-              <span style={{ color: "var(--color-heading)", fontWeight: 700 }}>CargoLabs</span> and{" "}
-              <span style={{ color: "var(--color-heading)", fontWeight: 700 }}>Collectwise</span>{" "}
-              (YC F&apos;24), a YC agentic debt collection startup backed by 1984 Ventures.
+              I would consider myself to be a generalist and am interested in a wide
+              range of engineering topics. Most of my professional experience has come from
+              full-stack, infra, and web, but recently I&apos;ve been getting into AI post-training,
+              inference and high-performance engineering.
             </p>
             <p style={{ marginTop: 10 }}>
-              When I&apos;m not coding I&apos;m on the mat training BJJ or losing
-              rating on chess.com.
+              When I&apos;m not coding I&apos;m on the mat training BJJ or losing rating on chess.com.
             </p>
           </div>
         </section>
@@ -182,7 +189,7 @@ export function TerminalWindow({ wm, isMobile, onFocus, onBounce, activeZIndex, 
             onMouseEnter={(e) => (e.currentTarget.style.textDecoration = "underline")}
             onMouseLeave={(e) => (e.currentTarget.style.textDecoration = "none")}
           >
-            aob55992@gmail.com
+            aidan.obrienn67@gmail.com
           </a>
           <div
             style={{

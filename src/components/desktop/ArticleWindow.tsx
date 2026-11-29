@@ -17,6 +17,8 @@ interface ArticleWindowProps {
   onClose?: () => void;
   onMaximizedChange?: (isMaximized: boolean) => void;
   activeZIndex?: number;
+  /** Only the focused window may take the full-screen layer, so a maximized window never hides a window opened on top of it. */
+  isActive?: boolean;
 }
 
 export function ArticleWindow({
@@ -30,6 +32,7 @@ export function ArticleWindow({
   onClose,
   onMaximizedChange,
   activeZIndex = 10,
+  isActive = true,
 }: ArticleWindowProps) {
   const router = useRouter();
   const post = posts.find((p) => p.slug === slug);
@@ -81,7 +84,7 @@ export function ArticleWindow({
         borderRadius: wm.state === "maximized" ? 0 : 10,
         boxShadow: wm.state === "maximized" ? "none" : "var(--window-shadow)",
         overflow: "hidden",
-        zIndex: wm.state === "maximized" ? 200 : activeZIndex,
+        zIndex: wm.state === "maximized" && isActive ? 200 : activeZIndex,
         background: "var(--color-bg)",
       }}
     >
