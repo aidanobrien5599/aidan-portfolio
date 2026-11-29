@@ -23,11 +23,33 @@ const allPosts: BlogPost[] = [
           keeps showing up. So I decided to stop reading about it and actually learn it.
         </p>
         <p>
-          This is how I did it, what tripped me up, and what I&apos;d tell anyone else starting
-          out.
+          This is how I did it, and what I&apos;d tell anyone else starting out.
         </p>
 
-        <h2>Rule #1: I write every line</h2>
+        <h2>Step 1: Rust by Example</h2>
+        <p>
+          I started with{" "}
+          <a href="https://doc.rust-lang.org/rust-by-example/" target="_blank" rel="noopener noreferrer">Rust by Example</a>.
+          It&apos;s short, runnable snippets for every part of the language, with just enough
+          explanation to get the point across. It got me reading Rust and writing small programs
+          quickly without having to sit through a full textbook first.
+        </p>
+
+        <h2>Step 2: Translate my daily LeetCode into Rust</h2>
+        <p>
+          I already do a LeetCode problem every day. So after solving each one in a language I
+          know, I took some extra time to translate my solution into Rust and struggle with it.
+          Since I already knew the algorithm, all of my attention went to the language itself:
+          ownership, borrowing, iterators, <code>Option</code>, and fighting the compiler until it
+          finally agreed with me.
+        </p>
+        <p>
+          This was the most underrated step. It turned &ldquo;I&apos;ve read about Rust&rdquo; into
+          &ldquo;I&apos;ve written a lot of small Rust programs&rdquo; with almost no extra
+          planning, and the struggle is exactly where the learning happens.
+        </p>
+
+        <h2>Step 3: Use AI as a tutor, not a typist</h2>
         <p>
           It is 2026, and an AI agent could write a Rust project for me in an afternoon. That is
           exactly why I didn&apos;t let it. If the agent writes the code, the agent learns Rust and
@@ -54,10 +76,10 @@ const allPosts: BlogPost[] = [
           faster than I expected.
         </p>
 
-        <h2>Learn it on two real projects at once</h2>
+        <h2>Step 4: Learn it on two real projects at once</h2>
         <p>
-          Tutorials are great for syntax, but nothing sticks until you have to build something
-          you care about. I picked two projects.
+          Rust by Example and LeetCode got me comfortable with the syntax, but nothing really
+          sticks until you have to build something you care about. So I picked two projects.
         </p>
         <p>
           <strong>A security class project.</strong> For my computer security class, we had to
@@ -77,48 +99,6 @@ const allPosts: BlogPost[] = [
           tool is the excuse. Learning Rust is the actual goal.
         </p>
 
-        <h2>What tripped me up</h2>
-        <p>
-          Almost every problem I hit came back to one thing: in Rust, every value has exactly one
-          owner, and the compiler checks it. Some favorites:
-        </p>
-        <ul>
-          <li>
-            <strong>Indexing a <code>HashMap</code> takes a reference.</strong> It&apos;s{" "}
-            <code>map[&amp;key]</code>, not <code>map[key]</code>.
-          </li>
-          <li>
-            <strong>You can&apos;t assign through an index.</strong> <code>HashMap</code> has no{" "}
-            <code>IndexMut</code>, so <code>map[&amp;k] = v</code> won&apos;t compile, even when
-            the key already exists. Use <code>insert</code>, or my new favorite idiom for counting:{" "}
-            <code>*counts.entry(c).or_insert(0) += 1;</code>
-          </li>
-          <li>
-            <strong>Borrowing isn&apos;t owning.</strong> I tried to move a map out of{" "}
-            <code>self.field</code> while only holding <code>&amp;mut self</code>. A mutable borrow
-            lets you change something. It doesn&apos;t let you take it.
-          </li>
-          <li>
-            <strong><code>into_iter()</code> eats your collection.</strong> I spent a while on a
-            &ldquo;borrow of moved value&rdquo; error that pointed at a perfectly innocent line.
-            The real bug was ten lines up, where I&apos;d called <code>.into_iter()</code> on the
-            map and consumed it. The error shows you where it hurts, not where you got hit.
-          </li>
-          <li>
-            <strong>Nested functions aren&apos;t closures.</strong> A <code>fn</code> defined
-            inside another function can&apos;t see the outer function&apos;s local variables. If
-            you want to capture them, write a closure.
-          </li>
-          <li>
-            <strong>You can&apos;t sort a <code>HashMap</code>.</strong> It has no order. Collect it
-            into a <code>Vec</code> of pairs and sort that.
-          </li>
-        </ul>
-        <p>
-          Every one of these felt annoying in the moment. Every one of them was the compiler
-          catching something that would have been a silent bug in Python or a segfault in C.
-        </p>
-
         <h2>The mental shift</h2>
         <p>
           The first week, the borrow checker felt like an opponent. By the third week it felt more
@@ -132,17 +112,8 @@ const allPosts: BlogPost[] = [
         <h2>Resources that actually helped</h2>
         <ul>
           <li>
-            <a href="https://doc.rust-lang.org/book/" target="_blank" rel="noopener noreferrer">The Rust Programming Language</a>{" "}
-            (&ldquo;the Book&rdquo;): the main text. I read the chapters that matched whatever I
-            was building that week.
-          </li>
-          <li>
-            <a href="https://github.com/rust-lang/rustlings" target="_blank" rel="noopener noreferrer">Rustlings</a>:
-            small exercises to drill each chapter.
-          </li>
-          <li>
             <a href="https://doc.rust-lang.org/rust-by-example/" target="_blank" rel="noopener noreferrer">Rust by Example</a>:
-            for when the Book is too wordy.
+            where I started, and still where I look first.
           </li>
           <li>
             The <a href="https://doc.rust-lang.org/std/" target="_blank" rel="noopener noreferrer">standard library docs</a>:
