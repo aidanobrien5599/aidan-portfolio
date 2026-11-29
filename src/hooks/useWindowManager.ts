@@ -5,6 +5,13 @@ import type { WindowState } from "@/constants/portfolio";
 
 type DragState = { startX: number; startY: number; origX: number; origY: number } | null;
 
+/** Height of the desktop menu bar; a window's top edge can't be dragged above it. */
+const MENU_BAR_HEIGHT = 28;
+/** Space kept clear at the bottom of the screen so the title bar stays above the dock. */
+const BOTTOM_RESERVED_PX = 110;
+/** How much of the window stays on screen when dragged off the left or right edge. */
+const MIN_VISIBLE_PX = 80;
+
 interface UseWindowManagerConfig {
   defaultWidth: number;
   defaultHeight?: number;
@@ -51,10 +58,20 @@ export function useWindowManager(config: UseWindowManagerConfig): UseWindowManag
         origX: offset.x,
         origY: offset.y,
       };
+      // Where the window sits when the drag starts, used to keep it reachable:
+      // the title bar (the only drag handle) must never slide under the menu
+      // bar or off the bottom, and some of the window must stay on screen
+      // horizontally, or there'd be no way to grab it again.
+      const rect = ref.current?.getBoundingClientRect();
+      const clamp = (v: number, min: number, max: number) => Math.min(Math.max(v, min), max);
       const onMove = (ev: MouseEvent) => {
         if (!dragRef.current) return;
-        const dx = ev.clientX - dragRef.current.startX;
-        const dy = ev.clientY - dragRef.current.startY;
+        let dx = ev.clientX - dragRef.current.startX;
+        let dy = ev.clientY - dragRef.current.startY;
+        if (rect) {
+          dx = clamp(dx, MIN_VISIBLE_PX - rect.right, window.innerWidth - MIN_VISIBLE_PX - rect.left);
+          dy = clamp(dy, MENU_BAR_HEIGHT - rect.top, window.innerHeight - BOTTOM_RESERVED_PX - rect.top);
+        }
         setOffset({
           x: dragRef.current.origX + dx,
           y: dragRef.current.origY + dy,
