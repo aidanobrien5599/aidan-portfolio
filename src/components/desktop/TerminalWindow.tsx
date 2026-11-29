@@ -123,24 +123,24 @@ export function TerminalWindow({ wm, isMobile, onFocus, onBounce, activeZIndex, 
         <Section title="Projects">
           {projects.map((project, i) => (
             <div key={project.title} style={{ marginBottom: i === projects.length - 1 ? 0 : 14 }}>
-              {project.href ? (
-                <a
-                  href={project.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  style={{ color: "var(--color-accent)", textDecoration: "none" }}
-                  onMouseEnter={(e) => (e.currentTarget.style.textDecoration = "underline")}
-                  onMouseLeave={(e) => (e.currentTarget.style.textDecoration = "none")}
-                >
-                  {project.title}
-                </a>
-              ) : (
-                <span style={{ color: "var(--color-heading)" }}>{project.title}</span>
-              )}
+              <div style={{ display: "flex", alignItems: "baseline", flexWrap: "wrap", columnGap: 12, rowGap: 2 }}>
+                {project.href ? (
+                  <a
+                    href={project.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={{ color: "var(--color-accent)", textDecoration: "none" }}
+                    onMouseEnter={(e) => (e.currentTarget.style.textDecoration = "underline")}
+                    onMouseLeave={(e) => (e.currentTarget.style.textDecoration = "none")}
+                  >
+                    {project.title}
+                  </a>
+                ) : (
+                  <span style={{ color: "var(--color-heading)" }}>{project.title}</span>
+                )}
+                <span style={{ fontSize: 12, color: "var(--color-muted)" }}>{project.stack.join(" · ")}</span>
+              </div>
               <p style={{ marginTop: 4, fontSize: 13 }}>{project.description}</p>
-              <p style={{ marginTop: 4, fontSize: 12, color: "var(--color-muted)" }}>
-                {project.stack.join(" · ")}
-              </p>
             </div>
           ))}
         </Section>
