@@ -78,14 +78,10 @@ export function TerminalWindow({ wm, isMobile, onFocus, onBounce, activeZIndex, 
             Aidan O&apos;Brien{" "}
             <span style={{ color: "var(--color-accent)", fontSize: 20 }}>☘</span>
           </h1>
-          <p style={{ color: "var(--color-muted)", fontSize: 13 }}>
-            <span style={{ color: "var(--color-accent)", opacity: 0.5 }}>~ $ </span>
-            Software engineer. CS @ UW-Madison.
-          </p>
         </header>
 
         <section style={{ marginBottom: 28 }}>
-          <div style={{ fontSize: 14, lineHeight: 1.8 }}>
+          <div style={{ fontSize: 14, lineHeight: 1.8, maxWidth: 760 }}>
             <img
               src="/images/headshot.jpeg"
               alt="Aidan O'Brien"
@@ -182,7 +178,7 @@ export function TerminalWindow({ wm, isMobile, onFocus, onBounce, activeZIndex, 
             onMouseEnter={(e) => (e.currentTarget.style.textDecoration = "underline")}
             onMouseLeave={(e) => (e.currentTarget.style.textDecoration = "none")}
           >
-            aob55992@gmail.com
+            aidan.obrienn67@gmail.com
           </a>
           <div
             style={{

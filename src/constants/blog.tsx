@@ -3,10 +3,143 @@ export type BlogPost = {
   title: string;
   date: string;
   description: string;
+  /** Drafts show up in `npm run dev` but are hidden from the production build. */
+  draft?: boolean;
   content: React.ReactNode;
 };
 
-export const posts: BlogPost[] = [
+const allPosts: BlogPost[] = [
+  {
+    slug: "netflix-learnings",
+    title: "My Biggest Learnings from Netflix",
+    date: "2026-11-29",
+    description: "What a summer on the Retention team taught me about shipping code at scale.",
+    content: (
+      <>
+        <p>
+          In mid May, I hopped on a plane from New Jersey with two suitcases full of clothes to
+          spend the summer on the opposite side of the country, interning as a software engineer on
+          the Retention team at Netflix.
+        </p>
+        <p>
+          By the middle of August I was back where I started on the Jersey Shore, but I came home
+          with new friends, a few places checked off my bucket list, and a new way of looking at
+          shipping code.
+        </p>
+        <p>
+          Before Netflix, all of my software engineering experience came from small startups and
+          school and personal projects. That gave me a lot of breadth: low-level systems,
+          distributed systems, and ML at school, end-to-end web apps like{" "}
+          <a href="https://badgerbase.app" target="_blank" rel="noopener noreferrer">BadgerBase</a>{" "}
+          on my own time, and a little bit of everything at startups. What I didn&apos;t have was
+          any idea what engineering looks like when the product already works, millions of people
+          use it every day, and every change has to prove it&apos;s actually better. Here is what
+          stuck with me.
+        </p>
+
+        <h2>1. Learn the whole system, not just your ticket</h2>
+        <p>
+          The first few weeks were a firehose. New codebases, new services, new acronyms, and new
+          people. My instinct was to dive in rather than wait for it to make sense, and I&apos;m
+          glad I did. I read code well outside my project and asked how the pieces connected, and I
+          tried to understand why things were built the way they were, the good parts and the
+          flaws.
+        </p>
+        <p>
+          Near the end of the internship, one of the nicest compliments I got was that I understood
+          how all of the team&apos;s systems fit together, at a high level and a deep one. That
+          understanding paid off constantly. When you know where your piece sits in the bigger
+          picture, you write better code, ask better questions, and catch problems before they
+          become someone else&apos;s problem.
+        </p>
+
+        <h2>2. Ownership means owning what the results mean</h2>
+        <p>
+          I was the project captain for an A/B test on the Retention team. At a startup,
+          &ldquo;done&rdquo; usually means the feature shipped. At Netflix, shipping is the
+          halfway point. The real question is whether the change moved the metric you care about,
+          and whether you believe it.
+        </p>
+        <p>
+          When results started coming in near the end of my internship, I could have handed off
+          the data and called it a day. Instead I wrote my own memo interpreting what the results
+          meant, set up meetings with PMs and leadership, and made the case for adding an extra
+          cell to the next round of the test based on my read of the data. That cell worked, and
+          it helped shape where the team took experimentation next.
+        </p>
+        <p>
+          The lesson: writing the code is the easy part. Owning a project means owning the outcome
+          and being the person who can explain what happened and what should happen next.
+        </p>
+
+        <h2>3. Patience is a feature of good experimentation</h2>
+        <p>
+          Coming from startups, I was used to shipping something in the morning and seeing whether
+          it worked by the afternoon. Retention doesn&apos;t work that way. The effects you are
+          looking for are small, they take weeks to show up, and they have to be statistically
+          significant before anyone acts on them.
+        </p>
+        <p>
+          That changed how I think about building things. You design the experiment up front, you
+          decide what success looks like before you see any data, and you resist the urge to read
+          tea leaves from day-two numbers. It&apos;s slower, but you end up confident in what you
+          shipped instead of just hoping.
+        </p>
+
+        <h2>4. Once the assigned work is done, find the next thing yourself</h2>
+        <p>
+          The core of my assigned project was done about five weeks in. Most of what I worked on
+          after that, I went and found myself: talking to people on the team, finding gaps, and
+          pitching work that would actually help. Nobody hands you a perfect backlog at a company
+          like Netflix. The culture expects you to figure out what matters and go do it, and I
+          found that I really enjoy working that way.
+        </p>
+
+        <h2>5. Context is infrastructure</h2>
+        <p>
+          One of my favorite things I built over the summer wasn&apos;t a feature. It was a version
+          of Andrej Karpathy&apos;s LLM-maintained wiki for my work context: notes on systems,
+          decisions, people, and gotchas, kept up to date by an AI agent so I could actually find
+          things again and hand good context to the coding agents I worked with.
+        </p>
+        <p>
+          It worked so well that when I got home I built the same thing for my entire life. It is
+          now my second brain for school, projects, recruiting, and pretty much everything else.
+          The bigger takeaway is that with AI agents doing more of the typing, the bottleneck moves
+          to context. Whoever has the best-organized context gets the best output.
+        </p>
+
+        <h2>6. You learn the business by building inside it</h2>
+        <p>
+          I didn&apos;t expect to come away knowing so much about the streaming industry. Just by
+          engineering on the Retention team, I picked up how content, churn, and the business all
+          connect, and why a small change to a member&apos;s experience can matter so much at
+          Netflix&apos;s scale. Being an engineer inside a company is one of the best ways to learn
+          how an entire industry works, and it made me a lot more curious about which industry I
+          want to learn next.
+        </p>
+
+        <h2>Wrapping Up</h2>
+        <p>
+          Netflix taught me what high-bar engineering looks like: understand the system deeply, own
+          the outcome and not just the code, let data make the decisions, and go find the work that
+          matters. I&apos;m carrying all of it into whatever I build next.
+        </p>
+      </>
+    ),
+  },
+  {
+    slug: "learning-rust-in-3-weeks",
+    title: "How I Learned Rust in 3 Weeks",
+    date: "2026-11-29",
+    description: "Coming soon.",
+    draft: true,
+    content: (
+      <>
+        <p>Coming soon.</p>
+      </>
+    ),
+  },
   {
     slug: "self-hosted-email",
     title: "SaaS is Dead to Me: How I Set Up My Own Email Server for $22/Year",
@@ -252,3 +385,12 @@ export const posts: BlogPost[] = [
     ),
   },
 ];
+
+export function hideDraftsInProduction(
+  list: BlogPost[],
+  nodeEnv: string | undefined = process.env.NODE_ENV,
+): BlogPost[] {
+  return list.filter((post) => !post.draft || nodeEnv !== "production");
+}
+
+export const posts: BlogPost[] = hideDraftsInProduction(allPosts);

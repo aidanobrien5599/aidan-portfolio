@@ -41,9 +41,9 @@ describe("Rendering basics", () => {
     expect(names.length).toBeGreaterThan(0);
   });
 
-  it("shows the tagline", () => {
+  it("does not show the old tagline", () => {
     renderAndMount();
-    expect(screen.getByText(/Software engineer\. CS @ UW-Madison\./)).toBeInTheDocument();
+    expect(screen.queryByText(/Software engineer\. CS @ UW-Madison\./)).not.toBeInTheDocument();
   });
 
   it("shows projects", () => {
@@ -60,7 +60,7 @@ describe("Rendering basics", () => {
 
   it("shows contact email", () => {
     renderAndMount();
-    expect(screen.getByText("aob55992@gmail.com")).toBeInTheDocument();
+    expect(screen.getByText("aidan.obrienn67@gmail.com")).toBeInTheDocument();
   });
 
   it("shows contact links", () => {
@@ -374,7 +374,7 @@ describe("Menu bar", () => {
     fireEvent.click(screen.getByRole("button", { name: "Help" }));
     expect(screen.getByRole("link", { name: "Email Aidan" })).toHaveAttribute(
       "href",
-      "mailto:aob55992@gmail.com"
+      "mailto:aidan.obrienn67@gmail.com"
     );
   });
 });

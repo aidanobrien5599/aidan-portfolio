@@ -4,7 +4,7 @@ export const links = {
   github: "https://github.com/aidanobrien5599",
   linkedin: "https://www.linkedin.com/in/aidan-o-brien-393486274/",
   chess: "https://chess.com/member/aidanob917",
-  email: "mailto:aob55992@gmail.com",
+  email: "mailto:aidan.obrienn67@gmail.com",
   resume: "/OBRIEN_AIDAN_RESUME.pdf",
   badgerbase: "https://badgerbase.app",
   marchmadness: "https://github.com/aidanobrien5599/MarchMadnessPredictor",
