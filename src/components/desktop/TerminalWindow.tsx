@@ -90,9 +90,8 @@ export function TerminalWindow({ wm, isMobile, onFocus, onBounce, activeZIndex, 
                 height: isMobile ? 140 : 160,
                 borderRadius: "50%",
                 objectFit: "cover",
-                float: isMobile ? "none" : "right",
-                margin: isMobile ? "0 auto 16px" : "0 0 8px 20px",
-                display: isMobile ? "block" : "inline",
+                display: "block",
+                margin: isMobile ? "0 auto 16px" : "0 0 20px",
               }}
             />
             <p>

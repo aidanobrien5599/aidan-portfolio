@@ -26,6 +26,17 @@ const allPosts: BlogPost[] = [
           This is how I did it, and what I&apos;d tell anyone else starting out.
         </p>
 
+        <figure style={{ margin: "24px 0", textAlign: "center" }}>
+          <img
+            src="/images/blog/rust/ferris.png"
+            alt="Ferris the crab, the unofficial Rust mascot"
+            style={{ display: "block", margin: "0 auto", maxWidth: "280px", width: "100%", height: "auto", borderRadius: 8 }}
+          />
+          <figcaption style={{ fontSize: 12, color: "var(--color-muted)", marginTop: 8 }}>
+            Ferris, the unofficial mascot of Rust.
+          </figcaption>
+        </figure>
+
         <h2>Step 1: Rust by Example</h2>
         <p>
           I started with{" "}
@@ -48,6 +59,17 @@ const allPosts: BlogPost[] = [
           &ldquo;I&apos;ve written a lot of small Rust programs&rdquo; with almost no extra
           planning, and the struggle is exactly where the learning happens.
         </p>
+
+        <figure style={{ margin: "24px 0", textAlign: "center" }}>
+          <img
+            src="/images/blog/rust/leetcode-longest-palindrome.png"
+            alt="A LeetCode solution for Longest Palindromic Substring, partly translated into Rust"
+            style={{ display: "block", margin: "0 auto", maxWidth: "720px", width: "100%", height: "auto", borderRadius: 8 }}
+          />
+          <figcaption style={{ fontSize: 12, color: "var(--color-muted)", marginTop: 8 }}>
+            A translation in progress: Longest Palindromic Substring, mid-struggle.
+          </figcaption>
+        </figure>
 
         <h2>Step 3: Use AI as a tutor, not a typist</h2>
         <p>
@@ -108,6 +130,17 @@ const allPosts: BlogPost[] = [
           goes away, and you&apos;re left with a language where code that compiles usually just
           works.
         </p>
+
+        <figure style={{ margin: "24px 0", textAlign: "center" }}>
+          <img
+            src="/images/blog/rust/borrow-of-moved-value.png"
+            alt="rustc error E0382: borrow of moved value after calling into_iter on a HashMap"
+            style={{ display: "block", margin: "0 auto", maxWidth: "960px", width: "100%", height: "auto", borderRadius: 8 }}
+          />
+          <figcaption style={{ fontSize: 12, color: "var(--color-muted)", marginTop: 8 }}>
+            A minimal reproduction of an error I hit: <code>into_iter()</code> takes ownership of the map, so it can&apos;t be used again afterward.
+          </figcaption>
+        </figure>
 
         <h2>Resources that actually helped</h2>
         <ul>
