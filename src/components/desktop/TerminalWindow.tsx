@@ -16,6 +16,8 @@ interface TerminalWindowProps {
 }
 
 export function TerminalWindow({ wm, isMobile, onFocus, onBounce, activeZIndex, onOpenArticle }: TerminalWindowProps) {
+  // Maximized desktop: headshot moves up next to the name and the bio spans the full width.
+  const isMaximized = wm.state === "maximized" && !isMobile;
   const handleMinimize = () => {
     wm.minimize();
     onBounce("terminal");
@@ -66,7 +68,7 @@ export function TerminalWindow({ wm, isMobile, onFocus, onBounce, activeZIndex, 
           overscrollBehavior: "contain",
         }}
       >
-        <header style={{ marginBottom: 28 }}>
+        <header style={{ marginBottom: 28, display: "flex", alignItems: "center", gap: 20 }}>
           <h1
             style={{
               fontSize: 24,
@@ -78,22 +80,37 @@ export function TerminalWindow({ wm, isMobile, onFocus, onBounce, activeZIndex, 
             Aidan O&apos;Brien{" "}
             <span style={{ color: "var(--color-accent)", fontSize: 20 }}>☘</span>
           </h1>
-        </header>
-
-        <section style={{ marginBottom: 28 }}>
-          <div style={{ fontSize: 14, lineHeight: 1.8, maxWidth: 760 }}>
+          {isMaximized && (
             <img
               src="/images/headshot.jpeg"
               alt="Aidan O'Brien"
               style={{
-                width: isMobile ? 140 : 160,
-                height: isMobile ? 140 : 160,
+                width: 96,
+                height: 96,
                 borderRadius: "50%",
                 objectFit: "cover",
                 display: "block",
-                margin: isMobile ? "0 auto 16px" : "0 0 20px",
               }}
             />
+          )}
+        </header>
+
+        <section style={{ marginBottom: 28 }}>
+          <div style={{ fontSize: 14, lineHeight: 1.8, maxWidth: isMaximized ? "none" : 760 }}>
+            {!isMaximized && (
+              <img
+                src="/images/headshot.jpeg"
+                alt="Aidan O'Brien"
+                style={{
+                  width: isMobile ? 140 : 160,
+                  height: isMobile ? 140 : 160,
+                  borderRadius: "50%",
+                  objectFit: "cover",
+                  display: "block",
+                  margin: isMobile ? "0 auto 16px" : "0 0 20px",
+                }}
+              />
+            )}
             <p>
               I was a software engineer intern at{" "}
               <span style={{ color: "var(--color-heading)", fontWeight: 700 }}>Netflix</span>{" "}
