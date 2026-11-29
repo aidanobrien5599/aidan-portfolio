@@ -59,6 +59,15 @@ describe("Rendering basics", () => {
     expect(screen.getByText(/crack March Madness/)).toBeInTheDocument();
   });
 
+  it("lists every project with its tech stack", () => {
+    renderAndMount();
+    for (const title of ["smartpaste", "Local Inference Lab", "This website"]) {
+      expect(screen.getByText(title)).toBeInTheDocument();
+    }
+    expect(screen.getByText("Next.js · Hono · Bun · PostgreSQL · Redis · MCP")).toBeInTheDocument();
+    expect(screen.getByText("Python · XGBoost · LightGBM · scikit-learn")).toBeInTheDocument();
+  });
+
   it("shows contact email", () => {
     renderAndMount();
     expect(screen.getByText("aidan.obrienn67@gmail.com")).toBeInTheDocument();

@@ -2,7 +2,7 @@
 
 import { WindowChrome } from "./WindowChrome";
 import { Section } from "./Section";
-import { links } from "@/constants/portfolio";
+import { links, projects } from "@/constants/portfolio";
 import { posts } from "@/constants/blog";
 import type { useWindowManager } from "@/hooks/useWindowManager";
 
@@ -128,40 +128,28 @@ export function TerminalWindow({ wm, isMobile, onFocus, onBounce, activeZIndex, 
         </section>
 
         <Section title="Projects">
-          <div style={{ marginBottom: 14 }}>
-            <a
-              href={links.badgerbase}
-              target="_blank"
-              rel="noopener noreferrer"
-              style={{ color: "var(--color-accent)", textDecoration: "none" }}
-              onMouseEnter={(e) => (e.currentTarget.style.textDecoration = "underline")}
-              onMouseLeave={(e) => (e.currentTarget.style.textDecoration = "none")}
-            >
-              BadgerBase
-            </a>
-            <p style={{ marginTop: 4, fontSize: 13 }}>
-              A course discovery tool for UW-Madison students. 2,000+ users use it
-              to find, compare, and plan courses. Built with Next.js on top of a
-              custom data pipeline scraping Madgrades, RateMyProfessor, and the
-              university&apos;s course catalog.
-            </p>
-          </div>
-          <div>
-            <a
-              href={links.marchmadness}
-              target="_blank"
-              rel="noopener noreferrer"
-              style={{ color: "var(--color-accent)", textDecoration: "none" }}
-              onMouseEnter={(e) => (e.currentTarget.style.textDecoration = "underline")}
-              onMouseLeave={(e) => (e.currentTarget.style.textDecoration = "none")}
-            >
-              March Madness Predictor
-            </a>
-            <p style={{ marginTop: 4, fontSize: 13 }}>
-              My annual attempt to crack March Madness with historical data. Proud
-              winner of the $100 grand prize in my Jersey Shore friends&apos; 2026 pool.
-            </p>
-          </div>
+          {projects.map((project, i) => (
+            <div key={project.title} style={{ marginBottom: i === projects.length - 1 ? 0 : 14 }}>
+              <div style={{ display: "flex", alignItems: "baseline", flexWrap: "wrap", columnGap: 12, rowGap: 2 }}>
+                {project.href ? (
+                  <a
+                    href={project.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={{ color: "var(--color-accent)", textDecoration: "none" }}
+                    onMouseEnter={(e) => (e.currentTarget.style.textDecoration = "underline")}
+                    onMouseLeave={(e) => (e.currentTarget.style.textDecoration = "none")}
+                  >
+                    {project.title}
+                  </a>
+                ) : (
+                  <span style={{ color: "var(--color-heading)" }}>{project.title}</span>
+                )}
+                <span style={{ fontSize: 12, color: "var(--color-muted)" }}>{project.stack.join(" · ")}</span>
+              </div>
+              <p style={{ marginTop: 4, fontSize: 13 }}>{project.description}</p>
+            </div>
+          ))}
         </Section>
 
         <Section title="Writing">
