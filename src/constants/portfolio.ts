@@ -10,6 +10,51 @@ export const links = {
   marchmadness: "https://github.com/aidanobrien5599/MarchMadnessPredictor",
 };
 
+export type Project = {
+  title: string;
+  /** Omitted for projects without a public page (private or unpublished repos). */
+  href?: string;
+  description: string;
+  stack: string[];
+};
+
+export const projects: Project[] = [
+  {
+    title: "BadgerBase",
+    href: links.badgerbase,
+    description:
+      "A course discovery tool for UW-Madison students. 2,000+ users use it to find, compare, and plan courses. Built with Next.js on top of a custom data pipeline scraping Madgrades, RateMyProfessor, and the university's course catalog.",
+    stack: ["Next.js", "Hono", "Bun", "PostgreSQL", "Redis", "MCP"],
+  },
+  {
+    title: "smartpaste",
+    href: "https://github.com/aidanobrien5599/smartpaste",
+    description:
+      "A Chrome extension and CLI that fills out job applications from my own resume. Hit Cmd+V in a field and it pastes the answer that field is asking for, picked from my resume by TypeSafe's Jev. In a head-to-head on real application forms it filled 75% of fields to Simplify's 59%.",
+    stack: ["TypeScript", "Chrome Extension", "Jev", "pdf.js"],
+  },
+  {
+    title: "Local Inference Lab",
+    description:
+      "Turning my MacBook into an instrumented LLM inference lab. I run parallel coding agents against a locally served, quantized model and predict throughput and memory limits from the hardware's specs before measuring them.",
+    stack: ["llama.cpp", "Python", "Metal", "GGUF"],
+  },
+  {
+    title: "March Madness Predictor",
+    href: links.marchmadness,
+    description:
+      "My annual attempt to crack March Madness with historical data. Proud winner of the $100 grand prize in my Jersey Shore friends' 2026 pool.",
+    stack: ["Python", "XGBoost", "LightGBM", "scikit-learn"],
+  },
+  {
+    title: "This website",
+    href: "https://github.com/aidanobrien5599/aidan-portfolio",
+    description:
+      "This portfolio has been through several iterations, from a janky template site to a plain HTML page. This summer it became what you're looking at now, because I wanted a balance between fun and fresh, but still plain and readable.",
+    stack: ["Next.js", "React", "TypeScript", "Vercel"],
+  },
+];
+
 export type MenuItem = {
   label: string;
   action?: string;
