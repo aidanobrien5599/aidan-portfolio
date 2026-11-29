@@ -342,45 +342,6 @@ export default function Home() {
           onOpenArticle={openArticle}
         />
 
-        {(terminal.state === "minimized" || terminal.state === "closed") &&
-          browser.state !== "open" && browser.state !== "maximized" &&
-          settings.state !== "open" && settings.state !== "maximized" &&
-          doom.state !== "open" && doom.state !== "maximized" &&
-          blogFolder.state !== "open" && blogFolder.state !== "maximized" &&
-          openArticles.length === 0 && !isMobile && (
-          <div
-            style={{
-              position: "absolute",
-              top: "45%",
-              left: "50%",
-              transform: "translate(-50%, -50%)",
-              textAlign: "center",
-              color: "var(--color-muted)",
-              fontSize: 13,
-              fontFamily: "var(--font-mono)",
-              opacity: 0.6,
-              pointerEvents: "none",
-            }}
-          >
-            <div style={{ marginBottom: 4 }}>
-              <span style={{ color: "var(--color-accent)", opacity: 0.5 }}>☘ ~ $ </span>
-              <span
-                style={{
-                  display: "inline-block",
-                  width: 8,
-                  height: 15,
-                  background: "var(--color-accent)",
-                  animation: "blink 1s step-end infinite",
-                  verticalAlign: "middle",
-                }}
-              />
-            </div>
-            <div style={{ fontSize: 11, marginTop: 8, opacity: 0.5 }}>
-              click the terminal in the dock ↓
-            </div>
-          </div>
-        )}
-
         {browser.state !== "closed" && (
           <BrowserWindow
             wm={browser}

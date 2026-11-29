@@ -571,14 +571,14 @@ describe("DOOM window", () => {
 // ─── Minimized hint ─────────────────────────────────────────────────
 
 describe("Minimized hint", () => {
-  it("shows blinking cursor hint when terminal is minimized and browser closed", () => {
+  it("does not show the dock hint when the terminal is minimized", () => {
     renderAndMount();
     const titlebar = screen.getByText(/aidan-obrien/).closest("div")!;
     const yellow = Array.from(titlebar.querySelectorAll("span")).find(
       (s) => s.style.background === "var(--color-dot-y)"
     )!;
     fireEvent.click(yellow);
-    expect(screen.getByText(/click the terminal in the dock/)).toBeInTheDocument();
+    expect(screen.queryByText(/click the terminal in the dock/)).not.toBeInTheDocument();
   });
 
   it("does not show hint when terminal is open", () => {

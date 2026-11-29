@@ -16,7 +16,7 @@ interface TerminalWindowProps {
 }
 
 export function TerminalWindow({ wm, isMobile, onFocus, onBounce, activeZIndex, onOpenArticle }: TerminalWindowProps) {
-  // Maximized desktop: headshot moves up next to the name and the bio spans the full width.
+  // Maximized desktop: headshot sits in a column left of the bio, and the bio spans the rest of the width.
   const isMaximized = wm.state === "maximized" && !isMobile;
   const handleMinimize = () => {
     wm.minimize();
@@ -68,7 +68,7 @@ export function TerminalWindow({ wm, isMobile, onFocus, onBounce, activeZIndex, 
           overscrollBehavior: "contain",
         }}
       >
-        <header style={{ marginBottom: 28, display: "flex", alignItems: "center", gap: 20 }}>
+        <header style={{ marginBottom: 28 }}>
           <h1
             style={{
               fontSize: 24,
@@ -80,55 +80,55 @@ export function TerminalWindow({ wm, isMobile, onFocus, onBounce, activeZIndex, 
             Aidan O&apos;Brien{" "}
             <span style={{ color: "var(--color-accent)", fontSize: 20 }}>☘</span>
           </h1>
-          {isMaximized && (
+        </header>
+
+        <section style={{ marginBottom: 28 }}>
+          <div
+            style={{
+              fontSize: 14,
+              lineHeight: 1.8,
+              maxWidth: isMaximized ? "none" : 760,
+              ...(isMaximized ? { display: "flex", gap: 32, alignItems: "flex-start" } : {}),
+            }}
+          >
             <img
               src="/images/headshot.jpeg"
               alt="Aidan O'Brien"
               style={{
-                width: 96,
-                height: 96,
+                width: isMobile ? 140 : 160,
+                height: isMobile ? 140 : 160,
                 borderRadius: "50%",
                 objectFit: "cover",
-                display: "block",
+                flexShrink: 0,
+                ...(!isMaximized
+                  ? {
+                      float: isMobile ? "none" : "right",
+                      margin: isMobile ? "0 auto 16px" : "0 0 8px 20px",
+                      display: isMobile ? "block" : "inline",
+                    }
+                  : { display: "block" }),
               }}
             />
-          )}
-        </header>
-
-        <section style={{ marginBottom: 28 }}>
-          <div style={{ fontSize: 14, lineHeight: 1.8, maxWidth: isMaximized ? "none" : 760 }}>
-            {!isMaximized && (
-              <img
-                src="/images/headshot.jpeg"
-                alt="Aidan O'Brien"
-                style={{
-                  width: isMobile ? 140 : 160,
-                  height: isMobile ? 140 : 160,
-                  borderRadius: "50%",
-                  objectFit: "cover",
-                  display: "block",
-                  margin: isMobile ? "0 auto 16px" : "0 0 20px",
-                }}
-              />
-            )}
-            <p>
-              I was a software engineer intern at{" "}
-              <span style={{ color: "var(--color-heading)", fontWeight: 700 }}>Netflix</span>{" "}
-              on the Retention team this summer. Before that I was a founding
-              engineer at{" "}
-              <span style={{ color: "var(--color-heading)", fontWeight: 700 }}>Intelligible</span>,
-              building data connectors for an early-stage AI company.
-            </p>
-            <p style={{ marginTop: 10 }}>
-              I&apos;ve also interned at{" "}
-              <span style={{ color: "var(--color-heading)", fontWeight: 700 }}>CargoLabs</span> and{" "}
-              <span style={{ color: "var(--color-heading)", fontWeight: 700 }}>Collectwise</span>{" "}
-              (YC F&apos;24), a YC agentic debt collection startup backed by 1984 Ventures.
-            </p>
-            <p style={{ marginTop: 10 }}>
-              When I&apos;m not coding I&apos;m on the mat training BJJ or losing
-              rating on chess.com.
-            </p>
+            <div>
+              <p>
+                I was a software engineer intern at{" "}
+                <span style={{ color: "var(--color-heading)", fontWeight: 700 }}>Netflix</span>{" "}
+                on the Retention team this summer. Before that I was a founding
+                engineer at{" "}
+                <span style={{ color: "var(--color-heading)", fontWeight: 700 }}>Intelligible</span>,
+                building data connectors for an early-stage AI company.
+              </p>
+              <p style={{ marginTop: 10 }}>
+                I&apos;ve also interned at{" "}
+                <span style={{ color: "var(--color-heading)", fontWeight: 700 }}>CargoLabs</span> and{" "}
+                <span style={{ color: "var(--color-heading)", fontWeight: 700 }}>Collectwise</span>{" "}
+                (YC F&apos;24), a YC agentic debt collection startup backed by 1984 Ventures.
+              </p>
+              <p style={{ marginTop: 10 }}>
+                When I&apos;m not coding I&apos;m on the mat training BJJ or losing
+                rating on chess.com.
+              </p>
+            </div>
           </div>
         </section>
 
