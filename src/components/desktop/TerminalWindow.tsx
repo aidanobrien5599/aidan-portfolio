@@ -108,22 +108,21 @@ export function TerminalWindow({ wm, isMobile, onFocus, onBounce, activeZIndex, 
               }}
             />
             <p>
-              I was a software engineer intern at{" "}
-              <span style={{ color: "var(--color-heading)", fontWeight: 700 }}>Netflix</span>{" "}
-              on the Retention team this summer. Before that I was a founding
-              engineer at{" "}
-              <span style={{ color: "var(--color-heading)", fontWeight: 700 }}>Intelligible</span>,
-              building data connectors for an early-stage AI company.
+              Hi there! My name is Aidan, and I&apos;m a senior CS student at UW-Madison.
+              Previously, I&apos;ve interned at{" "}
+              <span style={{ color: "var(--color-heading)", fontWeight: 700 }}>Netflix</span> working on the
+              Retention team, and before that, a string of startups. I am also the creator of{" "}
+              <span style={{ color: "var(--color-heading)", fontWeight: 700 }}>BadgerBase</span>, which is an
+              aggregated course search platform with 2,000+ active student users.
             </p>
             <p style={{ marginTop: 10 }}>
-              I&apos;ve also interned at{" "}
-              <span style={{ color: "var(--color-heading)", fontWeight: 700 }}>CargoLabs</span> and{" "}
-              <span style={{ color: "var(--color-heading)", fontWeight: 700 }}>Collectwise</span>{" "}
-              (YC F&apos;24), a YC agentic debt collection startup backed by 1984 Ventures.
+              I would consider myself to be somewhat of a generalist and am interested in a wide
+              range of engineering topics. Most of my professional experience has come from
+              full-stack, infra, and web, but recently I&apos;ve been getting into AI post-training,
+              inference and high-performance engineering.
             </p>
             <p style={{ marginTop: 10 }}>
-              When I&apos;m not coding I&apos;m on the mat training BJJ or losing
-              rating on chess.com.
+              When I&apos;m not coding I&apos;m on the mat training BJJ or losing rating on chess.com.
             </p>
           </div>
         </section>

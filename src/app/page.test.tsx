@@ -48,7 +48,8 @@ describe("Rendering basics", () => {
 
   it("shows projects", () => {
     renderAndMount();
-    expect(screen.getByText("BadgerBase")).toBeInTheDocument();
+    // BadgerBase appears in both the bio and the Projects list.
+    expect(screen.getAllByText("BadgerBase").length).toBeGreaterThanOrEqual(2);
     expect(screen.getByText("March Madness Predictor")).toBeInTheDocument();
   });
 
@@ -81,7 +82,7 @@ describe("Rendering basics", () => {
 
   it("shows the bio text", () => {
     renderAndMount();
-    expect(screen.getByText(/incoming software engineer intern/)).toBeInTheDocument();
+    expect(screen.getByText(/senior CS student at UW-Madison/)).toBeInTheDocument();
     expect(screen.getByText(/BJJ/)).toBeInTheDocument();
   });
 
