@@ -13,7 +13,7 @@ vi.mock("next/navigation", () => ({
 describe("generateStaticParams", () => {
   it("returns one entry per post slug", () => {
     expect(generateStaticParams()).toEqual(posts.map((p) => ({ slug: p.slug })));
-    expect(generateStaticParams()).toContainEqual({ slug: "netflix-learnings" });
+    expect(generateStaticParams()).toContainEqual({ slug: "learning-rust-in-3-weeks" });
   });
 });
 
