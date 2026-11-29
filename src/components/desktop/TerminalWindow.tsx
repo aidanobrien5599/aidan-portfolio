@@ -12,10 +12,12 @@ interface TerminalWindowProps {
   onFocus: () => void;
   onBounce: (id: string) => void;
   activeZIndex: number;
+  /** Only the focused window may take the full-screen layer, so a maximized window never hides a window opened on top of it. */
+  isActive?: boolean;
   onOpenArticle?: (slug: string) => void;
 }
 
-export function TerminalWindow({ wm, isMobile, onFocus, onBounce, activeZIndex, onOpenArticle }: TerminalWindowProps) {
+export function TerminalWindow({ wm, isMobile, onFocus, onBounce, activeZIndex, isActive = true, onOpenArticle }: TerminalWindowProps) {
   // Maximized desktop: no headshot, and the bio runs the full width of the window.
   const isMaximized = wm.state === "maximized" && !isMobile;
   const handleMinimize = () => {
@@ -34,7 +36,7 @@ export function TerminalWindow({ wm, isMobile, onFocus, onBounce, activeZIndex, 
         borderRadius: wm.state === "maximized" || isMobile ? 0 : 10,
         boxShadow: wm.state === "maximized" || isMobile ? "none" : "var(--window-shadow)",
         overflow: "hidden",
-        zIndex: wm.state === "maximized" ? 200 : activeZIndex,
+        zIndex: wm.state === "maximized" && isActive ? 200 : activeZIndex,
       }}
     >
       <WindowChrome
@@ -114,7 +116,7 @@ export function TerminalWindow({ wm, isMobile, onFocus, onBounce, activeZIndex, 
               aggregated course search platform with 2,000+ active student users.
             </p>
             <p style={{ marginTop: 10 }}>
-              I would consider myself to be somewhat of a generalist and am interested in a wide
+              I would consider myself to be a generalist and am interested in a wide
               range of engineering topics. Most of my professional experience has come from
               full-stack, infra, and web, but recently I&apos;ve been getting into AI post-training,
               inference and high-performance engineering.

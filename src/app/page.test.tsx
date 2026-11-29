@@ -599,6 +599,24 @@ describe("Hydration safety", () => {
 });
 
 describe("Blog multi-window", () => {
+  it("an article opened from a maximized terminal stacks above the terminal", () => {
+    renderAndMount();
+    const titlebar = screen.getByText(/aidan-obrien/).closest("div")!;
+    const green = Array.from(titlebar.querySelectorAll("span")).find(
+      (s) => s.style.background === "var(--color-dot-g)"
+    )!;
+    fireEvent.click(green);
+    const terminal = titlebar.parentElement!;
+    expect(terminal.style.position).toBe("fixed");
+
+    fireEvent.click(screen.getByText(/SaaS is Dead to Me/));
+    const heading = screen.getByRole("heading", { level: 1, name: /SaaS is Dead to Me/ });
+    let article: HTMLElement | null = heading;
+    while (article && !article.style.zIndex) article = article.parentElement;
+
+    expect(Number(article!.style.zIndex)).toBeGreaterThan(Number(terminal.style.zIndex));
+  });
+
   it("clicking a post title in the Terminal's Writing section opens that article directly, not the folder", () => {
     renderAndMount();
     // Before the folder is ever opened, the Terminal's Writing section link is

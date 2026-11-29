@@ -339,6 +339,7 @@ export default function Home() {
           onFocus={() => setActiveWindow("terminal")}
           onBounce={handleBounce}
           activeZIndex={activeWindow === "terminal" ? 20 : 10}
+          isActive={activeWindow === "terminal"}
           onOpenArticle={openArticle}
         />
 
@@ -348,6 +349,7 @@ export default function Home() {
             onFocus={() => setActiveWindow("browser")}
             onBounce={handleBounce}
             activeZIndex={activeWindow === "browser" ? 20 : 10}
+            isActive={activeWindow === "browser"}
           />
         )}
 
@@ -357,6 +359,7 @@ export default function Home() {
             onFocus={() => setActiveWindow("settings")}
             onBounce={handleBounce}
             activeZIndex={activeWindow === "settings" ? 20 : 10}
+            isActive={activeWindow === "settings"}
           />
         )}
 
@@ -376,6 +379,7 @@ export default function Home() {
             onClose={closeBlogFolder}
             onBounce={handleBounce}
             activeZIndex={blogZIndex("blogFolder")}
+            isActive={activeWindow === "blogFolder"}
             onOpenArticle={openArticle}
           />
         )}
@@ -392,6 +396,7 @@ export default function Home() {
             onClose={() => closeArticle(slug)}
             onMaximizedChange={(isMax) => setArticleMaximized(slug, isMax)}
             activeZIndex={blogZIndex(`article:${slug}`)}
+            isActive={activeWindow === `article:${slug}`}
           />
         ))}
       </div>

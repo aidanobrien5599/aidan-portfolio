@@ -9,6 +9,8 @@ interface SettingsWindowProps {
   onFocus: () => void;
   onBounce: (id: string) => void;
   activeZIndex: number;
+  /** Only the focused window may take the full-screen layer, so a maximized window never hides a window opened on top of it. */
+  isActive?: boolean;
 }
 
 const themeModes: { value: ThemeMode; label: string; icon: string }[] = [
@@ -17,7 +19,7 @@ const themeModes: { value: ThemeMode; label: string; icon: string }[] = [
   { value: "system", label: "System", icon: "💻" },
 ];
 
-export function SettingsWindow({ wm, onFocus, onBounce, activeZIndex }: SettingsWindowProps) {
+export function SettingsWindow({ wm, onFocus, onBounce, activeZIndex, isActive = true }: SettingsWindowProps) {
   const { mode, setMode, resolvedTheme, backgroundId, setBackgroundId } = useTheme();
 
   const handleMinimize = () => {
@@ -36,7 +38,7 @@ export function SettingsWindow({ wm, onFocus, onBounce, activeZIndex }: Settings
         borderRadius: wm.state === "maximized" ? 0 : 10,
         boxShadow: wm.state === "maximized" ? "none" : "var(--window-shadow)",
         overflow: "hidden",
-        zIndex: wm.state === "maximized" ? 200 : activeZIndex,
+        zIndex: wm.state === "maximized" && isActive ? 200 : activeZIndex,
       }}
     >
       <WindowChrome

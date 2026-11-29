@@ -10,13 +10,15 @@ interface BrowserWindowProps {
   onFocus: () => void;
   onBounce: (id: string) => void;
   activeZIndex: number;
+  /** Only the focused window may take the full-screen layer, so a maximized window never hides a window opened on top of it. */
+  isActive?: boolean;
 }
 
 export function BrowserWindow({
   wm,
   onFocus,
   onBounce,
-  activeZIndex,
+  activeZIndex, isActive = true,
 }: BrowserWindowProps) {
   const iframeRef = useRef<HTMLIFrameElement>(null);
 
@@ -47,7 +49,7 @@ export function BrowserWindow({
         borderRadius: wm.state === "maximized" ? 0 : 10,
         boxShadow: wm.state === "maximized" ? "none" : "var(--window-shadow)",
         overflow: "hidden",
-        zIndex: wm.state === "maximized" ? 200 : activeZIndex,
+        zIndex: wm.state === "maximized" && isActive ? 200 : activeZIndex,
         height: wm.state === "maximized" ? "100%" : 560,
       }}
     >
