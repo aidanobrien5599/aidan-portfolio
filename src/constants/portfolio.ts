@@ -55,6 +55,19 @@ export const projects: Project[] = [
   },
 ];
 
+export type ReadingItem = {
+  title: string;
+  href: string;
+};
+
+export const reading: ReadingItem[] = [
+  { title: "Attention Is All You Need", href: "https://arxiv.org/abs/1706.03762" },
+  { title: "Matryoshka Representation Learning", href: "https://arxiv.org/abs/2205.13147" },
+  { title: "MatFormer: Nested Transformer for Elastic Inference", href: "https://arxiv.org/abs/2310.07707" },
+  { title: "Making Deep Learning Go Brrrr From First Principles", href: "https://horace.io/brrr_intro.html" },
+  { title: "Hazy Research blog", href: "https://hazyresearch.stanford.edu/blog" },
+];
+
 export type MenuItem = {
   label: string;
   action?: string;

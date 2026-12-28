@@ -2,7 +2,7 @@
 
 import { WindowChrome } from "./WindowChrome";
 import { Section } from "./Section";
-import { links, projects } from "@/constants/portfolio";
+import { links, projects, reading } from "@/constants/portfolio";
 import { posts } from "@/constants/blog";
 import type { useWindowManager } from "@/hooks/useWindowManager";
 
@@ -119,7 +119,9 @@ export function TerminalWindow({ wm, isMobile, onFocus, onBounce, activeZIndex, 
               I would consider myself to be a generalist and am interested in a wide
               range of engineering topics. Most of my professional experience has come from
               full-stack, infra, and web, but recently I&apos;ve been getting into AI post-training,
-              inference and high-performance engineering.
+              inference and high-performance engineering. I&apos;ve also been working with Professor Fred
+              Sala of UW-Madiwon and Snorkel AI on new research into nested language models w.r.t
+              kv-cache reuse in Matformer-style architecture.
             </p>
             <p style={{ marginTop: 10 }}>
               When I&apos;m not coding I&apos;m on the mat training BJJ or losing rating on chess.com.
@@ -166,6 +168,23 @@ export function TerminalWindow({ wm, isMobile, onFocus, onBounce, activeZIndex, 
               <p style={{ marginTop: 4, fontSize: 13 }}>
                 {post.description}
               </p>
+            </div>
+          ))}
+        </Section>
+
+        <Section title="Reading I like">
+          {reading.map((item, i) => (
+            <div key={item.href} style={{ marginBottom: i === reading.length - 1 ? 0 : 6 }}>
+              <a
+                href={item.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{ color: "var(--color-accent)", textDecoration: "none" }}
+                onMouseEnter={(e) => (e.currentTarget.style.textDecoration = "underline")}
+                onMouseLeave={(e) => (e.currentTarget.style.textDecoration = "none")}
+              >
+                {item.title}
+              </a>
             </div>
           ))}
         </Section>
